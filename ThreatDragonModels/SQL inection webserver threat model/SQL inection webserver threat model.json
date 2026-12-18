@@ -18,37 +18,6 @@
         "version": "2.6.2",
         "cells": [
           {
-            "position": {
-              "x": 2266.25,
-              "y": -1620
-            },
-            "size": {
-              "width": 300,
-              "height": 720
-            },
-            "visible": true,
-            "shape": "trust-boundary-box",
-            "id": "f2b02ae8-85ff-4b65-b94f-1fd669f7d772",
-            "zIndex": -1,
-            "data": {
-              "type": "tm.BoundaryBox",
-              "name": "Trust Boundary",
-              "description": "",
-              "isTrustBoundary": true,
-              "hasOpenThreats": false,
-              "crossingFlows": [
-                "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
-                "21599e5f-8b9c-4b62-9665-327dd2be0347"
-              ],
-              "containedElements": [
-                "262532b5-af71-4dd7-b269-1793ca8d7bb0",
-                "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
-                "ebf2230f-4237-47c8-9d65-62b01106e06a",
-                "f9474484-f01a-4533-bbc7-c10684e72f2c"
-              ]
-            }
-          },
-          {
             "shape": "trust-boundary-curve",
             "width": 200,
             "height": 100,
@@ -68,13 +37,19 @@
             ],
             "id": "be2462d4-57c0-458d-8688-9e5c4ed06349",
             "source": {
-              "x": 2350,
-              "y": -1057
+              "cell": "f9474484-f01a-4533-bbc7-c10684e72f2c",
+              "port": "a2157da7-c0e4-4cfa-badd-4607b9dd8f68"
             },
             "target": {
               "cell": "9a21e86f-f4e5-4ee4-acc7-fed7bf8603d9",
               "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
-            }
+            },
+            "vertices": [
+              {
+                "x": 2380,
+                "y": -810
+              }
+            ]
           },
           {
             "position": {
@@ -97,6 +72,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -180,7 +156,6 @@
               ]
             },
             "id": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
-            "zIndex": 1,
             "data": {
               "type": "tm.Actor",
               "name": "HTTP request handler",
@@ -214,6 +189,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 2,
             "ports": {
               "groups": {
                 "top": {
@@ -297,7 +273,6 @@
               ]
             },
             "id": "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
-            "zIndex": 2,
             "data": {
               "type": "tm.Process",
               "name": "Python webserver",
@@ -315,8 +290,8 @@
           },
           {
             "position": {
-              "x": 2240,
-              "y": -1710
+              "x": 2050,
+              "y": -1660
             },
             "size": {
               "width": 60,
@@ -334,6 +309,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -417,7 +393,6 @@
               ]
             },
             "id": "fe29b414-6280-4479-878f-e01a0ede1423",
-            "zIndex": 3,
             "data": {
               "type": "tm.Process",
               "name": "HTTP traffic",
@@ -453,7 +428,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Data Flow",
+              "name": "HTTP",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -467,12 +442,64 @@
               "trustBoundaryIds": []
             },
             "labels": [
-              "Data Flow"
+              "HTTP"
+            ],
+            "id": "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
+            "source": {
+              "x": 2386,
+              "y": -1510
+            },
+            "target": {
+              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
+              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+            },
+            "vertices": [
+              {
+                "x": 2386,
+                "y": -1470
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "HTTP"
             ],
             "id": "7dba5273-f23e-4e0a-a1c1-2004a6d63d60",
             "source": {
-              "x": 2277,
-              "y": -1670
+              "x": 2220,
+              "y": -1660
             },
             "target": {
               "x": 2377,
@@ -499,7 +526,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Data Flow",
+              "name": "SQL request",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -510,26 +537,24 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "f2b02ae8-85ff-4b65-b94f-1fd669f7d772"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
-              "Data Flow"
+              "SQL request"
             ],
-            "id": "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
+            "id": "22815f6c-fda1-4795-b0c3-b0de884d4068",
             "source": {
-              "x": 2386,
-              "y": -1510
+              "x": 2380,
+              "y": -1370
             },
             "target": {
-              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
-              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+              "x": 2460,
+              "y": -1270
             },
             "vertices": [
               {
-                "x": 2386,
-                "y": -1490
+                "x": 2390,
+                "y": -1330
               }
             ]
           },
@@ -553,7 +578,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Data Flow",
+              "name": "SQL Data",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -567,16 +592,16 @@
               "trustBoundaryIds": []
             },
             "labels": [
-              "Data Flow"
+              "SQL Data"
             ],
-            "id": "22815f6c-fda1-4795-b0c3-b0de884d4068",
+            "id": "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
             "source": {
-              "x": 2320,
-              "y": -1370
+              "x": 2436,
+              "y": -1215
             },
             "target": {
-              "x": 2420,
-              "y": -1270
+              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
+              "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
             }
           },
           {
@@ -599,7 +624,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Data Flow",
+              "name": "HTTP request",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -610,37 +635,72 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "f2b02ae8-85ff-4b65-b94f-1fd669f7d772"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
-              "Data Flow"
+              "HTTP request"
             ],
-            "id": "21599e5f-8b9c-4b62-9665-327dd2be0347",
+            "id": "71d8a737-d141-410c-bc25-ebf1f88d732b",
             "source": {
-              "x": 2390,
-              "y": -1210
+              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
+              "port": "5c4f5766-b75e-4019-ab33-43aa4170c83d"
             },
             "target": {
-              "cell": "f9474484-f01a-4533-bbc7-c10684e72f2c",
-              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+              "cell": "58484168-fd92-43d8-a54b-8ec6428fbb14",
+              "port": "f5ce7ae6-b178-4506-b242-a1a791bc8b04"
             },
-            "vertices": [
-              {
-                "x": 2370,
-                "y": -1190
-              },
-              {
-                "x": 2420,
-                "y": -1190
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
               }
-            ]
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Index.html data",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "Index.html data"
+            ],
+            "id": "adf4a78e-683a-4d23-bd2a-42b101c43cb9",
+            "source": {
+              "x": 2230,
+              "y": -1200
+            },
+            "target": {
+              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
+              "port": "f755b501-359e-403b-a306-06ca959ace6c"
+            }
           },
           {
             "position": {
-              "x": 2360,
-              "y": -1270
+              "x": 2400,
+              "y": -1260
             },
             "size": {
               "width": 112.5,
@@ -658,6 +718,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 11,
             "ports": {
               "groups": {
                 "top": {
@@ -741,7 +802,6 @@
               ]
             },
             "id": "ebf2230f-4237-47c8-9d65-62b01106e06a",
-            "zIndex": 11,
             "data": {
               "type": "tm.Actor",
               "name": "SQL3lite database",
@@ -774,8 +834,8 @@
           },
           {
             "position": {
-              "x": 2298,
-              "y": -1117
+              "x": 2323.75,
+              "y": -1017
             },
             "size": {
               "width": 112.5,
@@ -793,6 +853,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 12,
             "ports": {
               "groups": {
                 "top": {
@@ -876,7 +937,6 @@
               ]
             },
             "id": "f9474484-f01a-4533-bbc7-c10684e72f2c",
-            "zIndex": 12,
             "data": {
               "type": "tm.Actor",
               "name": "HTTP POST",
@@ -893,6 +953,126 @@
             "position": {
               "x": 2350,
               "y": -779
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Client browser"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": "4 3"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 13,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "572bc9b5-d72a-4bff-b384-444edddec86c"
+                },
+                {
+                  "group": "right",
+                  "id": "d2d4da98-08a1-4e62-8018-2526bb849f5b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d9db31f7-2c9f-4a20-8efc-13fa7affb3b4"
+                },
+                {
+                  "group": "left",
+                  "id": "f755b501-359e-403b-a306-06ca959ace6c"
+                }
+              ]
+            },
+            "id": "9a21e86f-f4e5-4ee4-acc7-fed7bf8603d9",
+            "data": {
+              "type": "tm.Process",
+              "name": "Client browser",
+              "description": "",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "out of our control",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 1790,
+              "y": -1680
             },
             "size": {
               "width": 60,
@@ -992,8 +1172,7 @@
                 }
               ]
             },
-            "id": "9a21e86f-f4e5-4ee4-acc7-fed7bf8603d9",
-            "zIndex": 13,
+            "id": "152882a9-f851-4d63-8442-bf4cc772cd4c",
             "data": {
               "type": "tm.Process",
               "name": "Client browser",
@@ -1006,6 +1185,244 @@
               "handlesGoodsOrServices": false,
               "isWebApplication": false,
               "privilegeLevel": "",
+              "threats": []
+            },
+            "zIndex": 15
+          },
+          {
+            "position": {
+              "x": 2350,
+              "y": -1108
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Python webserver"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "572bc9b5-d72a-4bff-b384-444edddec86c"
+                },
+                {
+                  "group": "right",
+                  "id": "d2d4da98-08a1-4e62-8018-2526bb849f5b"
+                },
+                {
+                  "group": "bottom",
+                  "id": "d9db31f7-2c9f-4a20-8efc-13fa7affb3b4"
+                },
+                {
+                  "group": "left",
+                  "id": "f755b501-359e-403b-a306-06ca959ace6c"
+                }
+              ]
+            },
+            "id": "6b4aca29-ef88-4981-be89-39595d4485ab",
+            "data": {
+              "type": "tm.Process",
+              "name": "Python webserver",
+              "description": "Python webserver as a whole",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            },
+            "zIndex": 16
+          },
+          {
+            "position": {
+              "x": 2180,
+              "y": -1260
+            },
+            "size": {
+              "width": 112.5,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Index.html"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "f5ce7ae6-b178-4506-b242-a1a791bc8b04"
+                },
+                {
+                  "group": "right",
+                  "id": "7df70ce8-f7bb-44bb-8ab1-bc897b104b09"
+                },
+                {
+                  "group": "bottom",
+                  "id": "22f27d7e-3cb0-48a8-ad1f-f2f3432662ca"
+                },
+                {
+                  "group": "left",
+                  "id": "664e84e4-a9f1-4a98-8264-6d12d11b36e3"
+                }
+              ]
+            },
+            "id": "58484168-fd92-43d8-a54b-8ec6428fbb14",
+            "zIndex": 17,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Index.html",
+              "description": "",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
               "threats": []
             }
           }
