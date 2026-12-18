@@ -81,8 +81,8 @@
               "hasOpenThreats": false,
               "crossingFlows": [
                 "de81340b-2fad-4396-97e7-fbc328a48092",
-                "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4",
-                "fb05b9b8-7cec-47be-9166-dec6f3098d1d"
+                "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
+                "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4"
               ],
               "containedElements": [
                 "262532b5-af71-4dd7-b269-1793ca8d7bb0",
@@ -90,14 +90,15 @@
                 "ebf2230f-4237-47c8-9d65-62b01106e06a",
                 "f9474484-f01a-4533-bbc7-c10684e72f2c",
                 "6b4aca29-ef88-4981-be89-39595d4485ab",
-                "58484168-fd92-43d8-a54b-8ec6428fbb14"
+                "58484168-fd92-43d8-a54b-8ec6428fbb14",
+                "803938d0-d385-4df0-9dff-d9811483acfc"
               ]
             }
           },
           {
             "position": {
-              "x": 2270,
-              "y": -1440
+              "x": 2243.75,
+              "y": -1420
             },
             "size": {
               "width": 112.5,
@@ -231,7 +232,7 @@
           },
           {
             "position": {
-              "x": 2280,
+              "x": 2296.25,
               "y": -1580
             },
             "size": {
@@ -243,8 +244,8 @@
                 "text": "Python webserver"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -341,7 +342,7 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": true,
@@ -359,11 +360,24 @@
                   "new": false,
                   "number": 6,
                   "score": ""
+                },
+                {
+                  "id": "5a2c5532-8433-4049-b103-18fbb2b1b26b",
+                  "title": "Geen ecnrypie ",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": " Er is geen encryptie met SSL/TLS geïmplementeerd dit zorgt ervoor dat all het verkeer tussen server en cliënt gelezen kan worden als deze onderschept wordt. Dit verkeer kan ook wachtwoorden en gebruikersnaamen bevatten.",
+                  "mitigation": "implementeer SSL met een SSL phyton module ",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
                 }
               ],
               "threatFrequency": {
                 "spoofing": 2,
-                "tampering": 0,
+                "tampering": 2,
                 "repudiation": 0,
                 "informationDisclosure": 0,
                 "denialOfService": 0,
@@ -483,55 +497,6 @@
                 "sourceMarker": {
                   "name": ""
                 },
-                "strokeDasharray": "4 3"
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "HTTP Request",
-              "description": "HTTP request from outside client",
-              "outOfScope": true,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "out of our control",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTP",
-              "threats": [],
-              "trustBoundaryIds": [
-                "e36c20d3-db76-4ad7-89d2-17cec652f192"
-              ]
-            },
-            "labels": [
-              "HTTP Request"
-            ],
-            "id": "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4",
-            "source": {
-              "x": 2050,
-              "y": -1669
-            },
-            "target": {
-              "cell": "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
-              "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
                 "strokeDasharray": null
               }
             },
@@ -568,11 +533,11 @@
             },
             "vertices": [
               {
-                "x": 2310,
+                "x": 2330,
                 "y": -1500
               },
               {
-                "x": 2310,
+                "x": 2330,
                 "y": -1460
               }
             ]
@@ -634,58 +599,6 @@
                   "name": "block"
                 },
                 "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "SQL request",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "SQL request"
-            ],
-            "id": "22815f6c-fda1-4795-b0c3-b0de884d4068",
-            "source": {
-              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
-              "port": "a2157da7-c0e4-4cfa-badd-4607b9dd8f68"
-            },
-            "target": {
-              "cell": "ebf2230f-4237-47c8-9d65-62b01106e06a",
-              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
-            },
-            "vertices": [
-              {
-                "x": 2360,
-                "y": -1330
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
                   "name": ""
                 },
                 "strokeDasharray": null
@@ -730,9 +643,334 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": "4 3"
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP Request",
+              "description": "HTTP request from outside client",
+              "outOfScope": true,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "out of our control",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "threats": [],
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
+            },
+            "labels": [
+              "HTTP Request"
+            ],
+            "id": "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4",
+            "source": {
+              "cell": "152882a9-f851-4d63-8442-bf4cc772cd4c",
+              "port": "d2d4da98-08a1-4e62-8018-2526bb849f5b"
+            },
+            "target": {
+              "cell": "803938d0-d385-4df0-9dff-d9811483acfc",
+              "port": "68e04b25-25f2-4445-9bb6-1a747ab7986d"
+            },
+            "vertices": [
+              {
+                "x": 2170,
+                "y": -1659
+              },
+              {
+                "x": 2190,
+                "y": -1659
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP Request\n",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "HTTP Request\n"
+            ],
+            "id": "4c43d146-318d-4b0c-aa81-3f6fc75513cb",
+            "source": {
+              "x": 2156,
+              "y": -1599
+            },
+            "target": {
+              "x": 2256,
+              "y": -1499
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "SQL request"
+            ],
+            "id": "22815f6c-fda1-4795-b0c3-b0de884d4068",
+            "source": {
+              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
+              "port": "82d7f2d6-94de-4ac6-b334-9e13fe94bcbb"
+            },
+            "target": {
+              "cell": "ebf2230f-4237-47c8-9d65-62b01106e06a",
+              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+            },
+            "vertices": [
+              {
+                "x": 2400,
+                "y": -1350
+              },
+              {
+                "x": 2400,
+                "y": -1300
+              }
+            ],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
             "position": {
               "x": 2370,
-              "y": -1260
+              "y": -1240
             },
             "size": {
               "width": 112.5,
@@ -743,8 +981,8 @@
                 "text": "SQL3lite database"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -841,11 +1079,25 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "providesAuthentication": false,
-              "threats": [],
+              "threats": [
+                {
+                  "id": "fb60a30b-feba-44a8-9b47-652a4c8aae8a",
+                  "title": "SQL lite database encryption",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": " SQL lite databases zijn standaard niet versleuteld. Dit zorgt ervoor dat als er toegang is tot de server dat de database met alle gebruikers heel gemakkelijk gestolen kan worden. ",
+                  "mitigation": "Gebruik een SQL database server of gebruik een aangepaste versie van SQL lite via SQLCipher",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ],
               "threatFrequency": {
-                "spoofing": 0,
+                "spoofing": 1,
                 "repudiation": 0
               }
             }
@@ -853,7 +1105,7 @@
           {
             "position": {
               "x": 2323.75,
-              "y": -977
+              "y": -937
             },
             "size": {
               "width": 112.5,
@@ -1227,8 +1479,8 @@
           },
           {
             "position": {
-              "x": 2322.5,
-              "y": -1098
+              "x": 2323.75,
+              "y": -1078
             },
             "size": {
               "width": 60,
@@ -1347,8 +1599,8 @@
           },
           {
             "position": {
-              "x": 2180,
-              "y": -1260
+              "x": 2183.75,
+              "y": -1240
             },
             "size": {
               "width": 112.5,
@@ -1464,7 +1716,7 @@
                   "id": "353f2441-7516-4b88-8b82-34eba97354b5",
                   "title": "SQL injectie",
                   "status": "Open",
-                  "severity": "High",
+                  "severity": "Critical",
                   "type": "Spoofing",
                   "description": "SQL injectie kan ervoor zorgen dat een aanvaller toegang kan krijgen tot het database",
                   "mitigation": "Sanitize inputs in het HTML bestand",
@@ -1475,9 +1727,143 @@
                 }
               ],
               "threatFrequency": {
-                "spoofing": 3,
+                "spoofing": 4,
                 "repudiation": 0
               }
+            }
+          },
+          {
+            "position": {
+              "x": 2296.25,
+              "y": -1690
+            },
+            "size": {
+              "width": 60,
+              "height": 60
+            },
+            "attrs": {
+              "text": {
+                "text": "Server OS"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "68e04b25-25f2-4445-9bb6-1a747ab7986d"
+                },
+                {
+                  "group": "right",
+                  "id": "00de0d75-09c9-40d7-92bd-3d19f70dd08f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6e375c7a-b223-4cef-8000-86fa3b509ff9"
+                },
+                {
+                  "group": "left",
+                  "id": "c3b36530-de73-4836-8991-ec0536b09a0c"
+                }
+              ]
+            },
+            "id": "803938d0-d385-4df0-9dff-d9811483acfc",
+            "zIndex": 18,
+            "data": {
+              "type": "tm.Process",
+              "name": "Server OS",
+              "description": "Debian",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": true,
+              "isWebApplication": false,
+              "privilegeLevel": "1",
+              "threats": [
+                {
+                  "id": "ff1e0382-9496-447c-94f6-9b8d5295670e",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "TBD",
+                  "type": "Spoofing",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": true,
+                  "number": 9,
+                  "score": ""
+                }
+              ]
             }
           }
         ],
@@ -1486,6 +1872,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "Maya",
-    "threatTop": 8
+    "threatTop": 11
   }
 }
