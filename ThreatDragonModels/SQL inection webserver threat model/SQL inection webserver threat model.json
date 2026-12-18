@@ -53,8 +53,8 @@
           },
           {
             "position": {
-              "x": 2164.999999999999,
-              "y": -1729
+              "x": 2160,
+              "y": -1720
             },
             "size": {
               "width": 360,
@@ -78,7 +78,8 @@
               "crossingFlows": [
                 "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
                 "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
-                "adf4a78e-683a-4d23-bd2a-42b101c43cb9"
+                "adf4a78e-683a-4d23-bd2a-42b101c43cb9",
+                "7dba5273-f23e-4e0a-a1c1-2004a6d63d60"
               ],
               "containedElements": [
                 "262532b5-af71-4dd7-b269-1793ca8d7bb0",
@@ -89,6 +90,40 @@
                 "58484168-fd92-43d8-a54b-8ec6428fbb14"
               ]
             }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": -1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "HTTP",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "HTTP"
+            ],
+            "id": "6d9b37e3-e59f-4109-8af8-4dee2a5c8e27",
+            "source": {
+              "cell": "152882a9-f851-4d63-8442-bf4cc772cd4c",
+              "port": "d9db31f7-2c9f-4a20-8efc-13fa7affb3b4"
+            },
+            "target": {
+              "cell": "fe29b414-6280-4479-878f-e01a0ede1423",
+              "port": "f755b501-359e-403b-a306-06ca959ace6c"
+            },
+            "vertices": [
+              {
+                "x": 1960,
+                "y": -1660
+              }
+            ]
           },
           {
             "position": {
@@ -329,8 +364,8 @@
           },
           {
             "position": {
-              "x": 2040,
-              "y": -1690
+              "x": 2060,
+              "y": -1720
             },
             "size": {
               "width": 60,
@@ -338,7 +373,7 @@
             },
             "attrs": {
               "text": {
-                "text": "HTTP traffic"
+                "text": "HTTP request"
               },
               "body": {
                 "stroke": "#333333",
@@ -434,7 +469,7 @@
             "id": "fe29b414-6280-4479-878f-e01a0ede1423",
             "data": {
               "type": "tm.Process",
-              "name": "HTTP traffic",
+              "name": "HTTP request",
               "description": "",
               "outOfScope": true,
               "isTrustBoundary": false,
@@ -500,52 +535,6 @@
                 "y": -1470
               }
             ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "HTTP",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "HTTP"
-            ],
-            "id": "7dba5273-f23e-4e0a-a1c1-2004a6d63d60",
-            "source": {
-              "x": 2220,
-              "y": -1660
-            },
-            "target": {
-              "x": 2377,
-              "y": -1570
-            }
           },
           {
             "shape": "flow",
@@ -740,6 +729,54 @@
             "target": {
               "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
               "port": "f755b501-359e-403b-a306-06ca959ace6c"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
+            },
+            "labels": [
+              "HTTP"
+            ],
+            "id": "7dba5273-f23e-4e0a-a1c1-2004a6d63d60",
+            "source": {
+              "x": 2090,
+              "y": -1660
+            },
+            "target": {
+              "cell": "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
+              "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
             }
           },
           {
@@ -1116,8 +1153,8 @@
           },
           {
             "position": {
-              "x": 1860,
-              "y": -1690
+              "x": 1840,
+              "y": -1700
             },
             "size": {
               "width": 60,
