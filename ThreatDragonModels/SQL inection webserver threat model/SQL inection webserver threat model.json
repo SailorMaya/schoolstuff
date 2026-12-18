@@ -57,7 +57,7 @@
           },
           {
             "position": {
-              "x": 2100,
+              "x": 2090,
               "y": -1720
             },
             "size": {
@@ -71,8 +71,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "e36c20d3-db76-4ad7-89d2-17cec652f192",
             "zIndex": -1,
+            "id": "e36c20d3-db76-4ad7-89d2-17cec652f192",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "LAN",
@@ -80,10 +80,9 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [
-                "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
-                "adf4a78e-683a-4d23-bd2a-42b101c43cb9",
                 "de81340b-2fad-4396-97e7-fbc328a48092",
-                "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4"
+                "7a28b3a4-e3b4-4d96-9f05-c979f5e5f8d4",
+                "fb05b9b8-7cec-47be-9166-dec6f3098d1d"
               ],
               "containedElements": [
                 "262532b5-af71-4dd7-b269-1793ca8d7bb0",
@@ -209,7 +208,25 @@
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "providesAuthentication": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "d1b2e0ec-ace4-481c-948d-60e6de880656",
+                  "title": "Supplychain attack",
+                  "status": "Accepted",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Omdat de HTTP request handler een python module van een derde partij is kan deze gevoelig zijn voor supplychain aanvallen waarbij kwaadwillende code wordt toegevoegt aan een project die niet in ons beheer is.",
+                  "mitigation": "Auditen van de derde partij, vooral bij updates kijken wat er veranderend en ervoor zorgen dat alleen software gebruikt wordt van partijen die voldoen aan beveiligingsstandaarden.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
             }
           },
           {
@@ -226,8 +243,8 @@
                 "text": "Python webserver"
               },
               "body": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
                 "strokeDasharray": null
               }
             },
@@ -324,74 +341,34 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": true,
+              "hasOpenThreats": false,
               "handlesCardPayment": false,
               "handlesGoodsOrServices": false,
               "isWebApplication": true,
               "privilegeLevel": "",
               "threats": [
                 {
-                  "id": "242f16ba-1a41-4ec1-98ab-4f4954153994",
-                  "title": "New STRIDE threat",
-                  "status": "Open",
-                  "severity": "TBD",
+                  "id": "f75413ad-2dc0-4df8-8e2f-6ce87f23271c",
+                  "title": "Misconfigiratie",
+                  "status": "Avoided",
+                  "severity": "Critical",
                   "type": "Spoofing",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "description": "Kan ervoor zorgen dat andere mitigatiestrategien niet werken.",
+                  "mitigation": "Door ervoor te zorgen dat de configuratie klopt en binnen de scope blijft kunnen we misbruik tegen gaan.",
                   "modelType": "STRIDE",
-                  "new": true,
-                  "number": 2,
+                  "new": false,
+                  "number": 6,
                   "score": ""
                 }
-              ]
-            }
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
+              ],
+              "threatFrequency": {
+                "spoofing": 2,
+                "tampering": 0,
+                "repudiation": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0,
+                "elevationOfPrivilege": 0
               }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "SQL Data",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": [
-                "e36c20d3-db76-4ad7-89d2-17cec652f192"
-              ]
-            },
-            "labels": [
-              "SQL Data"
-            ],
-            "id": "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
-            "source": {
-              "x": 2436,
-              "y": -1215
-            },
-            "target": {
-              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
-              "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
             }
           },
           {
@@ -420,7 +397,7 @@
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "isBidirectional": false,
+              "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
@@ -440,54 +417,6 @@
               "port": "f5ce7ae6-b178-4506-b242-a1a791bc8b04"
             },
             "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Index.html data",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": [
-                "e36c20d3-db76-4ad7-89d2-17cec652f192"
-              ]
-            },
-            "labels": [
-              "Index.html data"
-            ],
-            "id": "adf4a78e-683a-4d23-bd2a-42b101c43cb9",
-            "source": {
-              "x": 2230,
-              "y": -1200
-            },
-            "target": {
-              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
-              "port": "f755b501-359e-403b-a306-06ca959ace6c"
-            }
           },
           {
             "shape": "flow",
@@ -612,13 +541,117 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "SQL request",
+              "name": "HTTP",
+              "description": "HTTP request",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "HTTP"
+            ],
+            "id": "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
+            "source": {
+              "cell": "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
+              "port": "d9db31f7-2c9f-4a20-8efc-13fa7affb3b4"
+            },
+            "target": {
+              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
+              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+            },
+            "vertices": [
+              {
+                "x": 2310,
+                "y": -1500
+              },
+              {
+                "x": 2310,
+                "y": -1460
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL Data",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
+            },
+            "labels": [
+              "SQL Data"
+            ],
+            "id": "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
+            "source": {
+              "x": 2406,
+              "y": -1205
+            },
+            "target": {
+              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
+              "port": "572bc9b5-d72a-4bff-b384-444edddec86c"
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "",
@@ -664,7 +697,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "HTTP",
+              "name": "Index.html data",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -678,25 +711,21 @@
               "trustBoundaryIds": []
             },
             "labels": [
-              "HTTP"
+              "Index.html data"
             ],
-            "id": "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
+            "id": "adf4a78e-683a-4d23-bd2a-42b101c43cb9",
             "source": {
-              "cell": "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
-              "port": "d9db31f7-2c9f-4a20-8efc-13fa7affb3b4"
+              "cell": "58484168-fd92-43d8-a54b-8ec6428fbb14",
+              "port": "22f27d7e-3cb0-48a8-ad1f-f2f3432662ca"
             },
             "target": {
-              "cell": "262532b5-af71-4dd7-b269-1793ca8d7bb0",
-              "port": "e0d89eba-45b6-459c-8b2a-b0401fea07b7"
+              "cell": "6b4aca29-ef88-4981-be89-39595d4485ab",
+              "port": "f755b501-359e-403b-a306-06ca959ace6c"
             },
             "vertices": [
               {
-                "x": 2350,
-                "y": -1500
-              },
-              {
-                "x": 2350,
-                "y": -1460
+                "x": 2230,
+                "y": -1110
               }
             ]
           },
@@ -714,8 +743,8 @@
                 "text": "SQL3lite database"
               },
               "body": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
                 "strokeDasharray": null
               }
             },
@@ -812,25 +841,11 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": true,
+              "hasOpenThreats": false,
               "providesAuthentication": false,
-              "threats": [
-                {
-                  "id": "4f59f51d-5f75-4a45-b7b1-3bd7c9e7b7fa",
-                  "title": "SQL injection",
-                  "status": "Open",
-                  "severity": "TBD",
-                  "type": "Spoofing",
-                  "description": "This step is vulnerable to SQL injection",
-                  "mitigation": "Sensitize the input inside the webserver",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 1,
-                  "score": ""
-                }
-              ],
+              "threats": [],
               "threatFrequency": {
-                "spoofing": 1,
+                "spoofing": 0,
                 "repudiation": 0
               }
             }
@@ -949,7 +964,25 @@
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "providesAuthentication": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "c6370ae4-a7b6-42db-8324-16b7cb60a371",
+                  "title": "Ongewenste data verstuurd",
+                  "status": "Avoided",
+                  "severity": "Low",
+                  "type": "Spoofing",
+                  "description": "Een post kan data bevatten die de server niet hoeft te sturen",
+                  "mitigation": "zorgen dat de request handler alleen benodigde data verstuurd",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 1,
+                "repudiation": 0
+              }
             }
           },
           {
@@ -1194,8 +1227,8 @@
           },
           {
             "position": {
-              "x": 2350,
-              "y": -1108
+              "x": 2322.5,
+              "y": -1098
             },
             "size": {
               "width": 60,
@@ -1326,8 +1359,8 @@
                 "text": "Index.html"
               },
               "body": {
-                "stroke": "#333333",
-                "strokeWidth": 1.5,
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "strokeDasharray": null
               }
             },
@@ -1424,9 +1457,27 @@
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "providesAuthentication": false,
-              "threats": []
+              "threats": [
+                {
+                  "id": "353f2441-7516-4b88-8b82-34eba97354b5",
+                  "title": "SQL injectie",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "SQL injectie kan ervoor zorgen dat een aanvaller toegang kan krijgen tot het database",
+                  "mitigation": "Sanitize inputs in het HTML bestand",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                }
+              ],
+              "threatFrequency": {
+                "spoofing": 3,
+                "repudiation": 0
+              }
             }
           }
         ],
@@ -1435,6 +1486,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "Maya",
-    "threatTop": 2
+    "threatTop": 8
   }
 }
