@@ -53,6 +53,45 @@
           },
           {
             "position": {
+              "x": 2164.999999999999,
+              "y": -1729
+            },
+            "size": {
+              "width": 360,
+              "height": 900
+            },
+            "attrs": {
+              "label": {
+                "text": "Server OS"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "e36c20d3-db76-4ad7-89d2-17cec652f192",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Server OS",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "9459f9ec-e89b-4fdd-a435-914bf0bfc43f",
+                "fb05b9b8-7cec-47be-9166-dec6f3098d1d",
+                "adf4a78e-683a-4d23-bd2a-42b101c43cb9"
+              ],
+              "containedElements": [
+                "262532b5-af71-4dd7-b269-1793ca8d7bb0",
+                "5248adbb-a3fa-4659-ab1a-2a40fc5ba094",
+                "ebf2230f-4237-47c8-9d65-62b01106e06a",
+                "f9474484-f01a-4533-bbc7-c10684e72f2c",
+                "6b4aca29-ef88-4981-be89-39595d4485ab",
+                "58484168-fd92-43d8-a54b-8ec6428fbb14"
+              ]
+            }
+          },
+          {
+            "position": {
               "x": 2323.75,
               "y": -1430
             },
@@ -290,8 +329,8 @@
           },
           {
             "position": {
-              "x": 2050,
-              "y": -1660
+              "x": 2040,
+              "y": -1690
             },
             "size": {
               "width": 60,
@@ -439,7 +478,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
             },
             "labels": [
               "HTTP"
@@ -589,7 +630,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
             },
             "labels": [
               "SQL Data"
@@ -682,7 +725,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "e36c20d3-db76-4ad7-89d2-17cec652f192"
+              ]
             },
             "labels": [
               "Index.html data"
@@ -1071,8 +1116,8 @@
           },
           {
             "position": {
-              "x": 1790,
-              "y": -1680
+              "x": 1860,
+              "y": -1690
             },
             "size": {
               "width": 60,
@@ -1090,6 +1135,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 15,
             "ports": {
               "groups": {
                 "top": {
@@ -1186,8 +1232,7 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
-            },
-            "zIndex": 15
+            }
           },
           {
             "position": {
@@ -1210,6 +1255,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 16,
             "ports": {
               "groups": {
                 "top": {
@@ -1306,8 +1352,7 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
-            },
-            "zIndex": 16
+            }
           },
           {
             "position": {
@@ -1330,6 +1375,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 17,
             "ports": {
               "groups": {
                 "top": {
@@ -1413,7 +1459,6 @@
               ]
             },
             "id": "58484168-fd92-43d8-a54b-8ec6428fbb14",
-            "zIndex": 17,
             "data": {
               "type": "tm.Actor",
               "name": "Index.html",
